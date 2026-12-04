@@ -12,17 +12,16 @@ if not stor.messedAround then
 end
 
 local ttsParams = {voiceID=0, gender='neutral', rate=1.5, volume=ac.getAudioVolume(ac.AudioChannel.Main)}
-tts.say('TTS Initialized.', ttsParams)
-
+--tts.say('TTS Initialized.', ttsParams)
+local isBlue = false
 local wasBlue = false
 function script.update(dt)
-    local isBlue = sim.raceFlagType == ac.FlagType.FasterCar
-
+  isBlue = sim.raceFlagType == ac.FlagType.FasterCar
     if isBlue and not wasBlue then
         tts.say('Blue Flag! Let them by.', ttsParams)
         setInterval(function ()
             if sim.raceFlagType == ac.FlagType.FasterCar then
-                tts.say('Blue Flag! Let them by.', ttsParams)
+                tts.say('Blue Flag! Get out of the way.', ttsParams)
             else
                 return clearInterval
             end
