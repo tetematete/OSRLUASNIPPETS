@@ -10,18 +10,19 @@ if not stor.messedAround then
     ac.INIConfig.cspModule(ac.CSPModuleID.SmallTweaks):setAndSave('MISCELLANEOUS', 'TTS_ENGINE', 2)
     stor.messedAround = true
 end
-tts.say('TTS Initialized.', {voiceID=0, gender='neutral', rate=1.5, volume=ac.getAudioVolume(ac.AudioChannel.Main)})
+
+local ttsParams = {voiceID=0, gender='neutral', rate=1.5, volume=ac.getAudioVolume(ac.AudioChannel.Main)}
+tts.say('TTS Initialized.', ttsParams)
 
 local wasBlue = false
 function script.update(dt)
     local isBlue = sim.raceFlagType == ac.FlagType.FasterCar
 
     if isBlue and not wasBlue then
-        tts.say('Blue Flag! Let them by.', {voiceID=0, gender='neutral', rate=1.5, volume=ac.getAudioVolume(ac.AudioChannel.Main)})
+        tts.say('Blue Flag! Let them by.', ttsParams)
         setInterval(function ()
             if sim.raceFlagType == ac.FlagType.FasterCar then
-                ac.log('a')
-                tts.say('Blue Flag! Let them by.', {voiceID=0, gender='neutral', rate=1.5, volume=ac.getAudioVolume(ac.AudioChannel.Main)})
+                tts.say('Blue Flag! Let them by.', ttsParams)
             else
                 return clearInterval
             end
@@ -31,3 +32,8 @@ function script.update(dt)
 
     wasBlue = isBlue
 end
+
+ui.registerOnlineExtra(ui.Icons.Speaker, 'TTSTest', nil, function ()
+    tts.say('BLUE FLAG! Let them by.', ttsParams)
+    return true
+end, nil, ui.OnlineExtraFlags.None)
