@@ -11,7 +11,7 @@ if not stor.messedAround then
     stor.messedAround = true
 end
 
-local ttsParams = {voiceID=0, gender='neutral', rate=1.5, volume=ac.getAudioVolume(ac.AudioChannel.Main)}
+local ttsParams = {voiceID=0, gender='neutral', rate=1.5, volume=ac.getAudioVolume(ac.AudioChannel.Main)+0.25}
 --tts.say('TTS Initialized.', ttsParams)
 local isBlue = false
 local wasBlue = false
